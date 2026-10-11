@@ -75,6 +75,14 @@ colar no prompt de qualquer AI.
 
 ---
 
+## Ja tem um segundo cerebro no formato antigo?
+
+Mande o [MIGRACAO-v1-para-v2.md](MIGRACAO-v1-para-v2.md) pro Claude Code aberto na pasta
+do seu cerebro e diga "faz essa migracao". Ele conduz a reforma fase por fase, sem
+apagar nada do que voce escreveu.
+
+---
+
 ## Precisa saber programar?
 
 Nao. O cerebro e so markdown. Git e a unica parte "tecnica", e da pra usar o GitHub

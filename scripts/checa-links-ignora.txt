@@ -21,3 +21,6 @@ wiki/wiki_index.md	elon-musk.md
 wiki/wiki_index.md	openai.md
 wiki/wiki_index.md	karpathy-2024-llm-os.md
 wiki/wiki_index.md	comparacao-x-vs-y.md
+MIGRACAO-v1-para-v2.md	_index.md
+MIGRACAO-v1-para-v2.md	raw-livros_index.md
+MIGRACAO-v1-para-v2.md	wiki-livros_index.md
