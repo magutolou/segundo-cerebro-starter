@@ -18,7 +18,7 @@ Boot do segundo cerebro hibrido. Dois modos de operacao detectados automaticamen
 Verificar se o cerebro ja foi preenchido. Indicadores de **nao configurado** (basta um):
 - `CLAUDE.md` secao 1 ainda contem `[Descreva quem voce e`
 - `memory/context/business-context.md` ainda contem `[Quem voce e`
-- `memory/projects/_index.md` nao tem nenhum projeto real
+- `memory/projects/projects_index.md` nao tem nenhum projeto real
 - `memory/context/pendencias.md` so tem as pendencias de template (as que apontam
   pras etapas do proprio `SETUP.md`)
 
@@ -55,8 +55,9 @@ Ler em paralelo (NAO exibir conteudo bruto):
 3. `memory/context/deadlines.md`
 4. `memory/context/business-context.md`
 5. `memory/context/people.md`
-6. `memory/context/decisoes/` — mes corrente
-7. `memory/projects/_index.md`
+6. `memory/context/decisoes/decisoes-AAAA-MM.md` — hub do mes corrente (a lista de titulos basta pro
+   briefing; abrir a decisao so se precisar do detalhe)
+7. `memory/projects/projects_index.md`
 8. `memory/sessions/YYYY-MM/` — ultimos 7 dias (arquivos na subpasta do mes; a janela pode cruzar 2 meses)
 
 **Wiki (so catalogo):**
@@ -72,7 +73,14 @@ Alertas relevantes:
 - Wiki tem paginas envelhecidas (>90 dias sem update)
 - Pendencia critica parada >14 dias
 
+**Antes de reportar, conferir contra o dono do fato.** `pendencias.md` guarda ponteiros e as vezes
+copia de datas; alerta derivado de prazo ou calendario deve ser checado contra o arquivo do projeto
+antes de virar linha no briefing. Copia envelhece, e alerta que grita errado treina o usuario a
+ignorar alerta.
+
 ### Fase 2 — Briefing compacto
+
+**Data de hoje: ver `CLAUDE.md` §5.8** (regra canonica — `currentDate`, data do trabalho x data do flush, sessao longa).
 
 ```
 === SEGUNDO CEREBRO — DD/MM/YYYY ===
@@ -106,7 +114,7 @@ Apos briefing, aceitar:
 - `mostra pendencias` -> `pendencias.md`
 - `mostra deadlines` -> `deadlines.md`
 - `mostra decisoes` -> decisoes do mes
-- `mostra projetos` -> `_index.md`
+- `mostra projetos` -> `projects_index.md`
 - `mostra equipe` -> `people.md`
 - `mostra [projeto]` -> `memory/projects/{slug}.md`
 - `mostra wiki` -> `index.md` completo

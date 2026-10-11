@@ -18,7 +18,7 @@ Substitui criar `SKILL.md` na mao.
 
 Ler em paralelo:
 
-1. `skills/_index.md` — catalogo
+1. `skills/skills_index.md` — catalogo
 2. Todos os `skills/*/SKILL.md` existentes — frontmatter + corpo
 
 Objetivo: ter mapa mental completo do que ja existe antes de propor algo novo.
@@ -151,7 +151,7 @@ Leia o arquivo `skills/{nome}/SKILL.md` e execute o roteiro descrito nele integr
 
 Uma linha so. E o wrapper que liga o slash command ao SKILL.md.
 
-### 3. Atualizar `skills/_index.md`
+### 3. Atualizar `skills/skills_index.md`
 
 Adicionar linha na tabela:
 
@@ -160,6 +160,9 @@ Adicionar linha na tabela:
 ```
 
 Manter ordem logica (skills relacionadas proximas).
+
+Depois, `python scripts/gera-hubs.py`: a skill nova entra sozinha na lista de membros do hub (a
+tabela acima e o texto escrito a mao; a lista entre os marcadores `MEMBROS` e do script).
 
 ---
 
@@ -173,7 +176,7 @@ Skill `/{nome}` criada.
 Arquivos:
   skills/{nome}/SKILL.md
   .claude/commands/{nome}.md
-  skills/_index.md (entrada adicionada)
+  skills/skills_index.md (entrada adicionada)
 
 Testar: digite `/{nome}` ou um dos triggers naturais.
 ```

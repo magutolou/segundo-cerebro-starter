@@ -38,3 +38,10 @@ So salvar transcript em `raw/` quando ele for **a fonte canonica** (pipeline man
 
 - PDFs muito grandes (>50 MB): considere `.gitignore` ou `git-lfs`
 - Audio raw: quase sempre ignorar (guardar transcript em vez disso)
+
+## Membros
+
+> Lista gerada por `scripts/gera-hubs.py`. Não editar à mão.
+
+<!-- MEMBROS:inicio -->
+<!-- MEMBROS:fim -->

@@ -69,3 +69,16 @@ skills/
 ```
 
 O `SKILL.md` contem as instrucoes que o Claude Code segue quando voce roda `/nome-da-skill`.
+
+## Membros
+
+> Lista gerada por `scripts/gera-hubs.py`. Não editar à mão.
+
+<!-- MEMBROS:inicio -->
+- [[skills/audit/SKILL|audit]]: Auditoria de governanca do segundo cerebro
+- [[skills/cerebro/SKILL|cerebro]]: Liga o segundo cerebro
+- [[skills/flush/SKILL|flush]]: Flush de fim de sessao do segundo cerebro
+- [[skills/ingest/SKILL|ingest]]: Processa uma fonte nova (paper, artigo, podcast, video, transcricao) e integra ao segundo cerebro.
+- [[skills/setup/SKILL|setup]]: Setup guiado do segundo cerebro.
+- [[skills/skillify/SKILL|skillify]]: Processo padrao de criacao de novas skills no segundo cerebro.
+<!-- MEMBROS:fim -->

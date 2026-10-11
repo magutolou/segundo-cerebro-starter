@@ -1,0 +1,23 @@
+# Excecoes aceitas do scripts/checa-links.py: referencia que nao resolve de proposito.
+# Formato: arquivo<TAB>valor (o valor exatamente como aparece na referencia).
+# O checador lista as excecoes que pararam de casar com alguma referencia: apagar essas.
+# Wikilink dentro de crase ja e ignorado sozinho (exemplo, nao link).
+
+# Exemplos em documentacao de convencao
+skills/audit/SKILL.md	wikilink
+wiki/wiki_index.md	wiki/entities/fulano.md
+CLAUDE.md	raw-livros_index.md
+CLAUDE.md	kebab-case.md
+CLAUDE.md	machine-learning.md
+CLAUDE.md	joao.md
+memory/projects/projects_index.md	meu-projeto.md
+scripts/scripts_index.md	context-pack.sh
+scripts/scripts_index.md	lint.sh
+wiki/sources/sources_index.md	karpathy-2024-llm-os.md
+wiki/sources/sources_index.md	pg-2005-how-to-start-a-startup.md
+wiki/wiki_index.md	machine-learning.md
+wiki/wiki_index.md	valuation.md
+wiki/wiki_index.md	elon-musk.md
+wiki/wiki_index.md	openai.md
+wiki/wiki_index.md	karpathy-2024-llm-os.md
+wiki/wiki_index.md	comparacao-x-vs-y.md

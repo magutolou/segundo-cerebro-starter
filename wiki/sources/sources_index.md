@@ -60,3 +60,10 @@ tags: []
 `{primeiro-autor}-{ano}-{tema-curto}.md` — exemplos:
 - `karpathy-2024-llm-os.md`
 - `pg-2005-how-to-start-a-startup.md`
+
+## Membros
+
+> Lista gerada por `scripts/gera-hubs.py`. Não editar à mão.
+
+<!-- MEMBROS:inicio -->
+<!-- MEMBROS:fim -->

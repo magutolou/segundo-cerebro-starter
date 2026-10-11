@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash scripts/check-sync.sh 2>/dev/null || true",
+            "timeout": 30,
+            "statusMessage": "Verificando sincronizacao do cerebro..."
+          }
+        ]
+      }
+    ]
+  }
+}

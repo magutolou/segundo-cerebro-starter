@@ -26,3 +26,14 @@ Diferente de `memory/`, que e operacional (pendencias, sessoes, projetos ativos)
 - **`wiki/entities/fulano.md`** — conceitual: quem e, background, papel estrategico. Atualizado quando ingere source nova.
 
 Catalogo completo: `index.md` na raiz do repo.
+
+## Membros
+
+> Lista gerada por `scripts/gera-hubs.py`. Não editar à mão.
+
+<!-- MEMBROS:inicio -->
+- [[concepts_index]]: wiki/concepts/
+- [[entities_index]]: wiki/entities/
+- [[sources_index]]: wiki/sources/
+- [[synthesis_index]]: wiki/synthesis/
+<!-- MEMBROS:fim -->

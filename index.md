@@ -3,6 +3,8 @@
 > Catalogo de todas as paginas da wiki. Atualizado a cada ingest.
 > Use este arquivo para descobrir o que existe antes de buscar.
 
+Hubs de topo: [[wiki_index]] · [[memory_index]] · [[raw_index]] · [[skills_index]] · [[scripts_index]]
+
 ---
 
 ## Concepts (wiki/concepts/)

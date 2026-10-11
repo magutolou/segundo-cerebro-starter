@@ -34,7 +34,7 @@ redirecionar para esta skill automaticamente.
 Indicadores de "nao configurado":
 - `CLAUDE.md` secao 1 contem `[Descreva quem voce e`
 - `memory/context/business-context.md` contem `[Quem voce e`
-- `memory/projects/_index.md` nao tem nenhum projeto real
+- `memory/projects/projects_index.md` nao tem nenhum projeto real
 
 ---
 
@@ -110,7 +110,7 @@ Apos capturar cada projeto:
 Repetir ate o usuario dizer que acabou.
 
 Ao finalizar:
-- Atualizar `memory/projects/_index.md` com todos os projetos nas tabelas corretas
+- Atualizar `memory/projects/projects_index.md` com todos os projetos nas tabelas corretas
 - Atualizar CLAUDE.md secao 1 se os projetos adicionam contexto relevante ao perfil
 
 ---
@@ -124,7 +124,9 @@ O que esta em aberto na sua vida agora? Tarefas, coisas que voce precisa
 resolver. Pode despejar tudo — eu organizo por urgencia depois.
 ```
 
-Coletar lista. Classificar em criticas / importantes / backlog.
+Coletar lista. Classificar em criticas / importantes / backlog. Cada item no formato ponteiro:
+`- [ ] **[DD/MM] O que fazer, curto.** Detalhe minimo numa linha. [[projeto]]`. Contexto longo vai
+pro arquivo do projeto, nao pra pendencia.
 Mostrar a classificacao: "Organizei assim. Faz sentido?"
 
 Se aprovado → salvar `memory/context/pendencias.md`.

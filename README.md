@@ -50,7 +50,8 @@ servir daqui a 2 anos, vai em `wiki/`.**
 
 O [CLAUDE.md](CLAUDE.md) e o schema que a AI le primeiro — ele explica as convencoes
 de cada pasta e como a AI deve se comportar no repo. Cada pasta tem tambem um
-`_index.md` proprio detalhando a convencao dela.
+hub `<pasta>_index.md` (ex.: `projects_index.md`) detalhando a convencao dela, com a
+lista de arquivos da pasta gerada pelo `scripts/gera-hubs.py`.
 
 ---
 
@@ -65,7 +66,7 @@ de cada pasta e como a AI deve se comportar no repo. Cada pasta tem tambem um
 | `/skillify` | sob demanda | cria uma skill nova com DRY/MECE check |
 | `/audit` | mensal | auditoria de saude do cerebro |
 
-Detalhes de cada uma em [skills/_index.md](skills/_index.md). Se o atalho `/nome` nao
+Detalhes de cada uma em [skills/skills_index.md](skills/skills_index.md). Se o atalho `/nome` nao
 funcionar, chame pelo nome em linguagem natural ("liga o cerebro", "ingere isso",
 "fecha a sessao").
 

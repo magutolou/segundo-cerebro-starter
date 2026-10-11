@@ -56,3 +56,10 @@ sources: [wiki/sources/source-1.md]
 
 - [[wiki/sources/paper-que-citei]] — [resumo de 1 linha]
 ```
+
+## Membros
+
+> Lista gerada por `scripts/gera-hubs.py`. Não editar à mão.
+
+<!-- MEMBROS:inicio -->
+<!-- MEMBROS:fim -->

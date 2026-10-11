@@ -72,8 +72,8 @@ Antes de escrever qualquer coisa nova, **verificar o que ja existe**:
 cat index.md
 
 # Paginas existentes
-ls wiki/concepts/*.md 2>/dev/null | grep -v '_index.md'
-ls wiki/entities/*.md 2>/dev/null | grep -v '_index.md'
+ls wiki/concepts/*.md 2>/dev/null | grep -v '_index.md$'
+ls wiki/entities/*.md 2>/dev/null | grep -v '_index.md$'
 ```
 
 Identificar:
@@ -82,7 +82,8 @@ Identificar:
 - Quais conceitos/entidades **novos** merecem pagina propria? (criar)
 - A fonte **contradiz** algo que ja esta na wiki? (flagar)
 
-> Nunca toque em `_index.md`. Esses arquivos sao mapas/convencoes de cada pasta.
+> Nunca toque no texto escrito a mao dos hubs `*_index.md` (mapas/convencoes de cada pasta). A lista de
+> membros entre os marcadores `MEMBROS` e do `scripts/gera-hubs.py`, que roda no Passo 6.
 
 ### Passo 3 — Criar a source page
 
@@ -166,12 +167,17 @@ Atualizou: [pages tocadas, lista curta]
 Notas: [1 linha sobre o achado mais importante]
 ```
 
+**Hora: rodar `date '+%Y-%m-%d %H:%M'` numa chamada propria antes de escrever**, nunca de cabeca
+(`CLAUDE.md` §5.8). Depois de escrever, `git diff --stat log.md` so com insercoes (§5.11),
+`python scripts/gera-hubs.py` (a pagina nova entra no hub da pasta) e `python scripts/checa-links.py`
+com zero quebrado em arquivo vivo (pagina nova cita as outras por `[[wikilink]]`).
+
 ### Passo 7 — Atualizar memory/ (se aplicavel)
 
 Se a fonte gera acao operacional:
 - **Insight aplicavel a projeto ativo** -> nota em `memory/projects/{slug}.md`
-- **Decisao estrategica disparada** -> registrar em `memory/context/decisoes/YYYY-MM.md`
-- **Pendencia criada** -> adicionar em `memory/context/pendencias.md`
+- **Decisao estrategica disparada** -> arquivo proprio em `memory/context/decisoes/AAAA-MM/` (formato em `decisoes/decisoes_index.md`)
+- **Pendencia criada** -> adicionar em `memory/context/pendencias.md` como ponteiro de uma linha + `[[projeto]]`
 
 ### Passo 8 — Confirmar com output compacto
 

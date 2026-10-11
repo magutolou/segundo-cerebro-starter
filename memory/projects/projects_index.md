@@ -29,10 +29,9 @@
 | Projeto | Motivo | Retomar quando | Arquivo |
 |---------|--------|----------------|---------|
 
-## Concluidos
+## Arquivados
 
-| Projeto | Resultado | Data |
-|---------|-----------|------|
+Projeto concluido ou abandonado sai desta pasta e vai pra `memory/archives/` (ver `archives_index.md`).
 
 ---
 
@@ -47,6 +46,15 @@
 **Um arquivo por projeto**, slug em kebab-case: `meu-projeto.md`.
 
 **Atualizacao:**
-- Ao criar projeto -> arquivo + entrada neste _index.md
+- Ao criar projeto -> arquivo + entrada neste projects_index.md
 - Ao mudar status -> atualizar arquivo + tabela aqui + business-context.md
-- Ao concluir -> mover para Concluidos, mas **nao deletar** o arquivo
+- Ao concluir ou abandonar -> mover pra `memory/archives/` pelo `python scripts/move-nota.py --historico <velho> <novo>`
+  (sem `--aplicar` so simula), **nunca deletar** o arquivo
+- Projeto com muitos artefatos vira subpasta `projects/{cluster}/`
+
+## Membros
+
+> Lista gerada por `scripts/gera-hubs.py`. Não editar à mão.
+
+<!-- MEMBROS:inicio -->
+<!-- MEMBROS:fim -->

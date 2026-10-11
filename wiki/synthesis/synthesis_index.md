@@ -55,3 +55,10 @@ sources: [wiki/sources/a.md, wiki/sources/b.md]
 - [[wiki/concepts/...]]
 - [[wiki/sources/...]]
 ```
+
+## Membros
+
+> Lista gerada por `scripts/gera-hubs.py`. Não editar à mão.
+
+<!-- MEMBROS:inicio -->
+<!-- MEMBROS:fim -->

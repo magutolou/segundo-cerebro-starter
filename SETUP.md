@@ -222,7 +222,7 @@ Vou te descrever meus projetos agora. Para cada um, gere o arquivo.
 
 **Depois:**
 - Salve cada arquivo em `memory/projects/{slug}.md`
-- Atualize `memory/projects/_index.md` com cada projeto nas tabelas
+- Atualize `memory/projects/projects_index.md` com cada projeto nas tabelas
 
 ---
 
@@ -239,17 +239,19 @@ Abra `memory/context/pendencias.md` e preencha:
 # Pendencias
 
 ## Criticas (resolver hoje/amanha)
-- ...
+- [ ] **[DD/MM] O que fazer, curto.** Detalhe minimo numa linha. [[projeto]]
 
 ## Importantes (resolver esta semana)
 - ...
 
 ## Backlog (sem urgencia)
 - ...
-
-## Resolvidas (limpar no fim do mes)
-- (nada ainda)
 ```
+
+**Pendencia e ponteiro, nao caderno:** uma linha + `[[link]]` pro arquivo do projeto, onde
+mora o contexto (historico, raciocinio, subtarefas). Quando resolver, a linha sai do
+arquivo; nao existe secao de resolvidas, o registro fica na nota do dia e no git. Sem
+isso o arquivo engorda ate virar um caderno que ninguem le.
 
 ### 3b. Deadlines
 
@@ -374,8 +376,10 @@ Dica: se voce usa o repo com multiplas ferramentas, copie o `CLAUDE.md` para
 
 **Durante o trabalho:**
 - Leu algo interessante? "Faz ingest disso: [link/texto]"
-- Tomou uma decisao? "Registra em decisoes deste mes: [decisao]"
-- Terminou uma tarefa? "Marca [tarefa] como resolvida em pendencias"
+- Tomou uma decisao? "Registra essa decisao: [decisao]" (vira um arquivo proprio em
+  `memory/context/decisoes/AAAA-MM/`)
+- Terminou uma tarefa? "Tira [tarefa] das pendencias"
+- Projeto acabou? "Arquiva o projeto X" (vai pra `memory/archives/`, nada e apagado)
 
 **Fim da sessao:**
 1. `/flush` (ou "fecha a sessao") — atualiza memory/wiki, cria a nota do dia, commita
@@ -399,7 +403,21 @@ Este starter vem com seis skills funcionais em `skills/`:
 | `/skillify` | sob demanda | cria uma skill nova com DRY/MECE check |
 | `/audit` | mensal | auditoria de saude do cerebro |
 
-Nao precisa criar nada — so usar. Veja `skills/_index.md` pra detalhes de cada uma.
+Nao precisa criar nada — so usar. Veja `skills/skills_index.md` pra detalhes de cada uma.
+
+### Scripts de manutencao (`scripts/`)
+
+As skills rodam estes sozinhas; voce so precisa de Python instalado.
+
+| Script | O que faz |
+|--------|-----------|
+| `checa-links.py` | acha wikilink e caminho quebrados; roda antes de commitar mudanca de estrutura |
+| `gera-hubs.py` | atualiza a lista de arquivos de cada hub `<pasta>_index.md` |
+| `move-nota.py` | move ou renomeia arquivo e conserta toda referencia a ele (sem `--aplicar`, so simula) |
+| `check-sync.sh` | hook de inicio de sessao que avisa de branch sem merge e arquivo esquecido sem commit |
+
+**Mover ou renomear arquivo, sempre pelo `move-nota.py`**, nunca arrastando na mao: o
+script reescreve os links que apontavam pro lugar antigo.
 
 ### Como a wiki cresce
 
@@ -425,7 +443,7 @@ As seis da tabela acima ja vem prontas. Pra criar mais (cockpit diario, rotina d
 estudo, o que for do seu contexto), **nao escreva o `SKILL.md` na mao** — rode
 `/skillify`. Ele checa se ja existe algo parecido, se a skill fecha uma lacuna real,
 e so entao gera os tres arquivos de uma vez: a pasta `skills/{nome}/SKILL.md`, o
-wrapper `.claude/commands/{nome}.md` e a entrada no `skills/_index.md`.
+wrapper `.claude/commands/{nome}.md` e a entrada no `skills/skills_index.md`.
 
 ### Context pack para AIs sem acesso a arquivos
 Se for usar ChatGPT/Claude web, crie um script que junta:
