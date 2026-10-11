@@ -117,6 +117,19 @@ ele e), §8 (stack) e qualquer regra que ele tenha acrescentado. Na pratica: tro
   `decisoes/AAAA-MM.md` pelo formato novo, se houver.
 - Atualizar `README.md`/`SETUP.md` dele so se ele ainda usa; senao, deixar.
 
+**Skills em `.claude/skills/` (fazer nesta fase, junto com as outras skills).** Neste formato a
+skill de verdade mora em `skills/{nome}/SKILL.md`, e o atalho `/nome` e um arquivo de uma linha em
+`.claude/commands/{nome}.md` com o texto: "Leia o arquivo `skills/{nome}/SKILL.md` e execute o roteiro
+descrito nele integralmente." A pasta `.claude/skills/` nao faz parte do formato; skill ali
+geralmente foi criada pelo Claude sem passar pelo `/skillify`, e copia nos dois lugares acaba
+divergindo. Para cada skill em `.claude/skills/`:
+1. Se ja existe uma com o mesmo nome em `skills/`, comparar as duas e mostrar a diferenca antes de
+   mexer. Fica a versao mais completa, ou as duas juntas se cada uma tiver algo que a outra nao tem.
+2. Se nao existe, mover pra `skills/{nome}/SKILL.md`, criar o atalho em `.claude/commands/` e
+   adicionar a entrada em `skills/skills_index.md`.
+3. So depois do OK dele, apagar a copia em `.claude/skills/` e rodar `python scripts/gera-hubs.py` e
+   `python scripts/checa-links.py`.
+
 `checa-links.py` com zero quebrado novo, `gera-hubs.py --checar` em dia, commit.
 
 ## Fase 7 — Fechar
