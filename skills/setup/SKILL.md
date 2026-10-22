@@ -195,7 +195,8 @@ Atualizar `CLAUDE.md` secao 8 com as respostas.
 Se usa Obsidian → adicionar dica: "Abre essa pasta como vault no Obsidian.
 Wikilinks e graph view ja funcionam."
 
-Se tem GitHub → orientar a criar repo privado e dar o push inicial.
+Se o repo ainda nao tem remote (`git remote` vazio) e ele quer backup → rodar a Etapa A4 do
+`SETUP.md` (GitHub CLI, login pelo navegador, `gh repo create` privado com push).
 
 ---
 

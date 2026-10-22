@@ -1,212 +1,131 @@
 # Guia de Setup — Segundo Cerebro
 
-> **Como usar este guia:** Abra uma conversa com qualquer AI (Claude, ChatGPT, Gemini, etc.)
-> e va seguindo as etapas abaixo. A AI vai te ajudar a preencher os arquivos e personalizar
-> o cerebro para o seu contexto.
+> **Como usar este guia:** voce nao precisa entender nada daqui. Faz so a Etapa 0 (uns
+> 5 minutos, a parte que exige uma pessoa) e manda o resto pro seu Claude Code: ele
+> instala o que falta, monta o repositorio e depois conduz o setup conversando com voce.
 >
-> Tempo estimado: 30-60 minutos para o setup basico. Depois, o cerebro cresce organicamente.
+> Tempo total: 30-40 minutos, a maior parte conversando no `/setup`.
 
-**Caminho rapido (Claude Code):** Etapa 0 pra instalar as ferramentas e clonar, depois
-`/setup` e a AI conduz o resto conversando. As etapas 1 a 4 sao a versao manual, pra
-quem usa ChatGPT/Claude web ou prefere fazer na mao.
-
----
-
-## Pre-requisitos
-
-1. **Git instalado** — para versionar tudo
-2. **Python instalado** — os scripts de manutencao que as skills rodam sao em Python
-3. **Editor de texto** — VS Code, Cursor, ou qualquer um
-4. **Obsidian (opcional)** — para navegar visualmente com wikilinks e graph view
-5. **Uma AI com acesso a arquivos** — Claude Code, Cursor, ou cole contexto manualmente.
-   O Claude Code exige plano **Pro ou Max** do claude.ai (o plano gratis nao inclui)
+**Vai usar so ChatGPT/Claude web, sem Claude Code?** Abra a pagina do starter no GitHub
+(https://github.com/magutolou/segundo-cerebro-starter), clique no botao verde **Code →
+Download ZIP**, extraia numa pasta e pule pra Etapa 1 (versao manual). Voce perde a
+automacao das skills e o versionamento, mas o core funciona colando o `CLAUDE.md` no
+inicio de cada conversa.
 
 ---
 
-## Etapa 0 — Instalar as ferramentas (15-20 min, so na primeira vez)
+## Etapa 0 — O que so voce faz (5 min)
 
-> **Se voce vai usar so ChatGPT/Claude web (sem terminal):** voce ainda precisa dos
-> arquivos. Abra a pagina do starter no GitHub, clique no botao verde **Code → Download
-> ZIP**, extraia numa pasta e pule direto pra Etapa 1. Voce perde a automacao das skills
-> e o versionamento, mas o core funciona colando o `CLAUDE.md` no inicio de cada conversa.
+1. **Assine o Pro ou o Max do claude.ai.** O Claude Code nao vem no plano gratis.
+2. **Instale o app do Claude** (https://claude.com/download), entre com a sua conta e
+   abra a aba **Code**.
+   - Prefere terminal? Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`.
+     Mac/Linux: `curl -fsSL https://claude.ai/install.sh | bash`. Depois rode `claude`.
+3. **Crie uma pasta vazia** onde o cerebro vai morar (ex.: `Documentos/segundo-cerebro`)
+   e abra uma sessao do Claude Code nela.
+4. **Mande esta mensagem pro Claude:**
+   ```
+   Segue a Etapa A do SETUP.md de https://github.com/magutolou/segundo-cerebro-starter
+   nesta pasta. Me pergunta o que precisar.
+   ```
+5. **Durante a Etapa A, ele vai te pedir tres coisas:** seu nome e email (pros commits),
+   se voce quer backup no GitHub, e, se quiser, que voce crie a conta no GitHub e
+   autorize o login numa janela do navegador. O resto e com ele.
 
-### 0a. Instalar o Git
+Quando ele terminar, abra uma **sessao nova** na mesma pasta e rode `/setup`.
 
-Verifique se ja tem instalado:
+---
+
+## Etapa A — Roteiro do agente (o Claude Code executa)
+
+> **Para o agente:** voce esta numa pasta vazia, numa sessao aberta pela pessoa, e ela
+> provavelmente nao sabe usar terminal. Rode os passos em ordem, um de cada vez,
+> conferindo o resultado. Pergunte so o que so ela sabe (nome, email, se quer GitHub) e
+> avise antes de qualquer coisa que abra janela ou peca clique dela. Detecte o sistema
+> operacional antes de comecar e use a variante certa de cada comando.
+
+### A1. Git
+
+Conferir com `git --version`. Se nao existir:
+- **Windows:** `winget install --id Git.Git -e --source winget`
+- **Mac:** `xcode-select --install` (abre uma janela; a pessoa clica em Instalar e espera)
+- **Linux:** `sudo apt install git` (Debian/Ubuntu) ou o equivalente da distro
+
+Perguntar nome e email e configurar:
 ```bash
-git --version
-```
-Se der erro ("comando nao encontrado"):
-- **Windows:** baixe em https://git-scm.com/download/win e instale com as opcoes padrao.
-- **Mac:** rode `xcode-select --install` no Terminal (instala o Git junto com as ferramentas de linha de comando da Apple).
-- **Linux:** `sudo apt install git` (Debian/Ubuntu) ou equivalente da sua distro.
-
-Depois de instalar, configure seu nome e email (usados nos commits):
-```bash
-git config --global user.name "Seu Nome"
-git config --global user.email "seu@email.com"
+git config --global user.name "Nome Dela"
+git config --global user.email "email@dela.com"
 ```
 
-No Windows, o instalador do Git traz junto o **Git Bash**, que o Claude Code usa pra rodar
-comandos e o hook de inicio de sessao deste starter. Por isso instale o Git antes do
-Claude Code.
+### A2. Python
 
-### 0b. Instalar o Python
-
-Verifique:
-```bash
-python --version
+Os scripts de `scripts/` (que `/flush`, `/ingest` e `/audit` rodam) sao em Python.
+Conferir com `python --version` (Windows) ou `python3 --version` (Mac/Linux). No Windows,
+se o comando abrir a Microsoft Store ou nao existir, o Python nao esta instalado:
+```powershell
+winget install --id Python.Python.3.12 -e --source winget
 ```
-- **Windows:** se der erro, ou se o comando abrir a Microsoft Store, o Python nao esta
-  instalado (o atalho da Store nao conta). Baixe em https://www.python.org/downloads/ e,
-  **na primeira tela do instalador, marque "Add python.exe to PATH"** antes de clicar em
-  Install. Feche e abra o terminal de novo e rode `python --version` outra vez.
-- **Mac:** rode `python3 --version`. Se pedir pra instalar as ferramentas de linha de
-  comando, aceite (e o mesmo pacote do Git da etapa 0a).
-- **Linux:** `python3 --version`; quase toda distro ja vem com ele.
+No Mac o `python3` vem com o `xcode-select` do A1; no Linux quase toda distro ja tem.
 
-No Mac e no Linux o comando e `python3`, nao `python`. As skills escrevem
-`python scripts/...`; se der "command not found", e so trocar por `python3`.
+No Mac e no Linux o comando e `python3`. As skills escrevem `python scripts/...`; nesses
+sistemas, troque por `python3`.
 
-### 0c. Instalar o Claude Code
+Programa recem-instalado pode nao aparecer no PATH desta sessao. Se `git` ou `python` nao
+forem achados logo depois de instalar, termine os passos que der e peca pra pessoa
+reiniciar o app (ou o terminal) antes do A5.
 
-Antes de tudo: o Claude Code precisa de assinatura **Pro ou Max** do claude.ai. O plano
-gratis nao inclui. Sem isso a instalacao funciona, mas o login trava.
+### A3. Baixar o starter e tornar o repo dela
 
-Abra o terminal e rode o comando do seu sistema:
-
-- **Windows (PowerShell):**
-  ```powershell
-  irm https://claude.ai/install.ps1 | iex
-  ```
-- **Mac / Linux:**
-  ```bash
-  curl -fsSL https://claude.ai/install.sh | bash
-  ```
-
-O instalador nao mostra progresso enquanto baixa. Quando terminar, **feche e abra o
-terminal de novo** e confira:
-```bash
-claude --version
-```
-Se aparecer "claude nao e reconhecido" ou "command not found", siga
-https://code.claude.com/docs/en/troubleshoot-install. Comandos e alternativas atualizados
-sempre em https://code.claude.com/docs/en/setup.
-
-Depois, dentro da pasta do segundo cerebro (voce cria ela na etapa 0e), rode:
-```bash
-cd segundo-cerebro    # ou o nome que voce escolheu pra pasta
-claude
-```
-Na primeira vez ele abre o navegador pra voce entrar com a sua conta do claude.ai.
-
-**Nao quer terminal?** O app desktop do Claude (https://claude.com/download) tem uma aba
-**Code** que roda o Claude Code com interface grafica: e so abrir a pasta do cerebro nele.
-Voce ainda precisa do Git e do Python das etapas anteriores.
-
-### 0d. Como as skills funcionam por baixo dos panos
-
-O Claude Code **nao detecta skills automaticamente** so por existirem em `skills/`.
-Cada skill precisa de um arquivo "wrapper" em `.claude/commands/{nome}.md` — uma linha
-so, apontando pro `SKILL.md` correspondente:
-
-```
-Leia o arquivo `skills/{nome}/SKILL.md` e execute o roteiro descrito nele integralmente.
-```
-
-**Esses wrappers ja vem prontos neste starter** (pasta `.claude/commands/`) pras skills
-inclusas (`setup`, `cerebro`, `ingest`, `flush`, `skillify`, `audit`) — nao precisa criar nada
-pra usar o que ja esta aqui. So precisa criar um wrapper novo se usar `/skillify` pra
-adicionar uma skill que ainda nao existe (a propria skill ja faz isso automaticamente).
-
-Se o atalho `/nome` nao funcionar, invoque pelo nome em linguagem natural (ex.: "liga o
-cerebro") — cada `SKILL.md` tem uma lista de triggers no frontmatter.
-
-### 0e. Baixar o starter e tornar o repo seu
-
-Escolha uma pasta onde o cerebro vai morar (ex.: `Documentos`) e clone:
+Clonar dentro da pasta atual (que esta vazia) e trocar o historico do starter por um
+repositorio novo, so dela. Sem isso o repo continua apontando pro starter original e o
+`/flush` tenta dar push num repo que nao e dela.
 
 ```bash
-git clone https://github.com/magutolou/segundo-cerebro-starter.git segundo-cerebro
-cd segundo-cerebro
-```
-
-**Agora o passo mais importante desta etapa.** O que voce acabou de clonar ainda
-aponta pro repositorio de quem te mandou o starter — se voce commitar assim, o
-`/flush` vai tentar dar push no repo da outra pessoa (e falhar, porque voce nao tem
-permissao). Apague o historico dele e comece o seu:
-
-```bash
-rm -rf .git
+git clone https://github.com/magutolou/segundo-cerebro-starter.git .
+rm -rf .git                 # PowerShell: Remove-Item -Recurse -Force .git
 git init -b main
 git add -A
 git commit -m "init: segundo cerebro - estrutura base"
 ```
 
-No Windows, se o `rm -rf` nao funcionar no seu terminal, use
-`Remove-Item -Recurse -Force .git` (PowerShell) ou apague a pasta oculta `.git`
-pelo Explorer com "Itens ocultos" ligado.
+O `-b main` importa: sem ele o Git pode criar a branch `master`, e o `/flush` espera `main`.
+Se a pasta nao estiver vazia, clone em `segundo-cerebro/` e avise que a sessao nova do A5
+tem que ser aberta nessa subpasta.
 
-O `-b main` importa: sem ele o Git pode criar a branch com o nome `master`, e o
-`/flush` espera `main`.
+### A4. Backup no GitHub (recomendado)
 
-A partir daqui o cerebro e seu: historico limpo, sem remote nenhum, nada mais
-ligado ao starter original.
+Perguntar se ela quer. Se quiser, ela precisa de uma conta em https://github.com (criar
+conta e com ela). Depois:
 
-### 0f. Backup remoto no GitHub (recomendado, opcional)
+1. Instalar o GitHub CLI:
+   - **Windows:** `winget install --id GitHub.cli -e --source winget`
+   - **Mac:** `brew install gh` (sem Homebrew, baixar em https://cli.github.com)
+   - **Linux:** seguir https://cli.github.com
+2. Login, avisando antes que vai abrir o navegador:
+   ```bash
+   gh auth login --hostname github.com --git-protocol https --web
+   gh auth setup-git
+   ```
+   O comando mostra um codigo de 8 caracteres; ela cola o codigo na pagina que abrir e
+   autoriza. Se o comando ficar esperando resposta no terminal, peca pra ela rodar
+   `gh auth login` num terminal proprio e responder GitHub.com, HTTPS, Yes, Login with a
+   web browser.
+3. Criar o repo **privado** (o cerebro tem dados pessoais) e dar o primeiro push:
+   ```bash
+   gh repo create segundo-cerebro --private --source . --remote origin --push
+   ```
 
-1. Crie uma conta em https://github.com (se ainda nao tiver).
-2. No canto superior direito, clique em **+ → New repository**.
-3. De um nome (ex.: `segundo-cerebro`), marque **Private** (seus dados pessoais nao
-   devem ficar publicos), e **NAO** marque "Add a README" (voce ja tem os arquivos).
-4. Clique em **Create repository**. A proxima tela mostra a URL do repo
-   (algo como `https://github.com/SEU-USER/segundo-cerebro.git`) — copie ela.
-5. De volta no terminal, na pasta do cerebro:
-```bash
-git remote add origin https://github.com/SEU-USER/segundo-cerebro.git
-git branch -M main
-git push -u origin main
-```
+Se ela nao quiser agora, pular: o cerebro funciona so local, e o `/flush` so commita.
 
-**Login no primeiro push.** O GitHub nao aceita a senha da conta no terminal.
-- **Windows:** o Git abre uma janela do navegador pra voce entrar no GitHub. Entre, autorize
-  e o push continua sozinho. So acontece na primeira vez.
-- **Mac / Linux:** antes do push, instale o GitHub CLI (https://cli.github.com; no Mac,
-  `brew install gh`) e rode:
-  ```bash
-  gh auth login
-  ```
-  Escolha **GitHub.com**, **HTTPS**, responda **Yes** pra autenticar o Git e entre pelo
-  navegador. Depois disso o `git push` funciona sem pedir senha.
-- Se o terminal pedir usuario e senha mesmo assim, nao digite a senha da conta: use o
-  `gh auth login` acima ou o GitHub Desktop (abaixo).
+### A5. Fechar e passar pro /setup
 
-Se preferir interface grafica em vez de terminal, use o **GitHub Desktop**
-(https://desktop.github.com) — ele faz o clone, o commit e o push por botao. So o
-`rm -rf .git` da etapa 0e nao tem botao: apague a pasta oculta `.git` pelo Explorer
-antes de adicionar a pasta no GitHub Desktop ("Add local repository" vai oferecer
-criar um repo novo ali).
+Dizer a pessoa: abrir uma **sessao nova** nesta pasta e rodar `/setup`. A sessao nova e
+necessaria porque o Claude Code so carrega o `CLAUDE.md`, os atalhos `/` e o hook de
+inicio de sessao quando a sessao comeca, e esta comecou com a pasta vazia.
 
-> **Nao sabe fazer nada disso?** Cole as etapas 0e e 0f inteiras numa conversa com o
-> Claude Code aberto na pasta e peca pra ele executar. Ele roda os comandos por voce.
-
-### 0g. Atalho: deixar a AI conduzir o setup
-
-Se voce instalou o Claude Code, nao precisa seguir as etapas 1 a 4 na mao. Abra
-uma sessao na pasta do cerebro e rode:
-
-```
-/setup
-```
-
-A skill `skills/setup/SKILL.md` faz o mesmo roteiro em formato de conversa — ela
-pergunta uma coisa por vez, monta os textos por voce e salva cada arquivo depois
-da sua aprovacao. Leva uns 15-20 minutos. Rodar `/cerebro` num cerebro ainda vazio
-tambem cai direto nela.
-
-As etapas 1 a 4 abaixo continuam valendo como **versao manual** (pra quem usa
-ChatGPT/Claude web, ou pra quem prefere ver o que esta acontecendo). Se voce rodou
-`/setup`, pule direto pra Etapa 5.
+O `/setup` (`skills/setup/SKILL.md`) pergunta uma coisa por vez, monta os textos e salva
+cada arquivo depois da aprovacao dela. Rodar `/cerebro` num cerebro ainda vazio tambem
+cai nele. Quem rodou `/setup` pula as etapas 1 a 4 abaixo e vai direto pra Etapa 5.
 
 ---
 
@@ -512,8 +431,8 @@ E cole como primeira mensagem. Isso da 80% do valor com 0% de setup tecnico.
 ## FAQ
 
 **P: Preciso saber programar?**
-R: Nao. O cerebro e so arquivos markdown. Git e o unico "tecnico" e voce
-pode usar GitHub Desktop se preferir.
+R: Nao. O cerebro e so arquivos markdown, e o Claude Code instala e roda a parte
+tecnica (Git, Python, GitHub) pela Etapa A.
 
 **P: Posso usar so com ChatGPT/Claude web (sem terminal)?**
 R: Sim. Perde automacao mas o core funciona — voce gerencia os arquivos

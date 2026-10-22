@@ -11,28 +11,19 @@ de tudo e funciona offline.
 
 ## Comeco rapido
 
-```bash
-git clone https://github.com/magutolou/segundo-cerebro-starter.git segundo-cerebro
-cd segundo-cerebro
-```
+1. Assine o Pro ou o Max do claude.ai e instale o app do Claude (https://claude.com/download).
+2. Crie uma pasta vazia, abra a aba **Code** do app nela e mande:
+   ```
+   Segue a Etapa A do SETUP.md de https://github.com/magutolou/segundo-cerebro-starter
+   nesta pasta. Me pergunta o que precisar.
+   ```
+   Ele instala Git e Python se faltar, monta o repositorio como seu e, se voce quiser,
+   cria o backup privado no GitHub.
+3. Abra uma sessao nova na mesma pasta e rode `/setup`. A AI pergunta uma coisa por vez,
+   preenche seu perfil, mapeia seus projetos e monta o cerebro com voce. Uns 20 minutos.
 
-Depois abra o Claude Code nessa pasta e rode:
-
-```
-/setup
-```
-
-A AI conduz o resto: pergunta uma coisa por vez, preenche seu perfil, mapeia seus
-projetos e monta o cerebro inteiro com voce. Uns 15-20 minutos.
-
-**Nunca instalou o Claude Code, ou nao usa terminal?** Comece pelo
-[SETUP.md](SETUP.md) — a Etapa 0 cobre a instalacao do zero (Git, Python, Claude Code,
-GitHub) passo a passo, e as etapas 1 a 4 dao a versao manual pra quem so tem
-ChatGPT/Claude web.
-
-> **Importante logo apos clonar:** apague a pasta `.git` e rode `git init` de novo,
-> pra o repositorio ser seu e nao ficar amarrado a quem te passou o starter. Esta
-> explicado na Etapa 0e do [SETUP.md](SETUP.md).
+Detalhes no [SETUP.md](SETUP.md). As etapas 1 a 4 dele sao a versao manual, pra quem so
+tem ChatGPT/Claude web.
 
 ---
 
@@ -85,8 +76,8 @@ apagar nada do que voce escreveu.
 
 ## Precisa saber programar?
 
-Nao. O cerebro e so markdown. Git e a unica parte "tecnica", e da pra usar o GitHub
-Desktop se voce nao gosta de terminal. O [SETUP.md](SETUP.md) cobre os dois caminhos.
+Nao. O cerebro e so markdown, e a parte tecnica (Git, Python, GitHub) o Claude Code
+instala e roda por voce. Voce so responde perguntas e autoriza logins no navegador.
 
 ---
 
