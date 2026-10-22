@@ -26,7 +26,7 @@ A AI conduz o resto: pergunta uma coisa por vez, preenche seu perfil, mapeia seu
 projetos e monta o cerebro inteiro com voce. Uns 15-20 minutos.
 
 **Nunca instalou o Claude Code, ou nao usa terminal?** Comece pelo
-[SETUP.md](SETUP.md) — a Etapa 0 cobre a instalacao do zero (Git, Node, Claude Code,
+[SETUP.md](SETUP.md) — a Etapa 0 cobre a instalacao do zero (Git, Python, Claude Code,
 GitHub) passo a passo, e as etapas 1 a 4 dao a versao manual pra quem so tem
 ChatGPT/Claude web.
 

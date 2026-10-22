@@ -242,6 +242,13 @@ tocou. Se tudo e desta sessao, `git add .` normal. **Se aparecer arquivo de outr
 varrer:** stagear so os desta e dizer no output final o que ficou de fora. Trabalho parado de outra
 sessao pode ser sessao em andamento; nao cobrar commit, so reportar.
 
+**Branch `master`** (repo criado com `git init` sem `-b main`): perguntar se pode renomear com
+`git branch -M main` (se ja tiver remote, `git push -u origin main` em seguida) e seguir no Caso A.
+Se ele preferir manter, Caso A trocando `main` por `master`.
+
+**Sem remote** (`git remote` nao imprime nada): so o commit do Caso A, sem push, e avisar no output
+final que o cerebro nao tem backup no GitHub (Etapa 0f do `SETUP.md`).
+
 ### Caso A — estou na `main` (sessao local, no PC)
 
 ```bash
