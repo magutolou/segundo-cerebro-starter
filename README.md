@@ -1,15 +1,15 @@
-# Segundo Cerebro — Starter
+# Segundo Cérebro: Starter
 
-Um repositorio de conhecimento pessoal que qualquer AI (Claude Code, Cursor, ChatGPT,
-Gemini) consegue ler pra te ajudar com contexto real sobre quem voce e, o que voce
-esta fazendo e o que voce ja aprendeu.
+Um repositório de conhecimento pessoal que qualquer AI (Claude Code, Cursor, ChatGPT,
+Gemini) consegue ler pra te ajudar com contexto real sobre quem você é, o que você
+está fazendo e o que você já aprendeu.
 
-Sao so arquivos markdown. Nao tem app, nao tem login, nao tem servidor. Voce e dono
+São só arquivos markdown. Não tem app, não tem login, não tem servidor. Você é dono
 de tudo e funciona offline.
 
 ---
 
-## Comeco rapido
+## Começo rápido
 
 1. Assine o Pro ou o Max do claude.ai e instale o app do Claude (https://claude.com/download).
 2. Crie uma pasta vazia, abra a aba **Code** do app nela e mande:
@@ -17,31 +17,31 @@ de tudo e funciona offline.
    Segue a Etapa A do SETUP.md de https://github.com/magutolou/segundo-cerebro-starter
    nesta pasta. Me pergunta o que precisar.
    ```
-   Ele instala Git e Python se faltar, monta o repositorio como seu e, se voce quiser,
+   Ele instala Git e Python se faltar, monta o repositório como seu e, se você quiser,
    cria o backup privado no GitHub.
-3. Abra uma sessao nova na mesma pasta e rode `/setup`. A AI pergunta uma coisa por vez,
-   preenche seu perfil, mapeia seus projetos e monta o cerebro com voce. Uns 20 minutos.
+3. Abra uma sessão nova na mesma pasta e rode `/setup`. A AI pergunta uma coisa por vez,
+   preenche seu perfil, mapeia seus projetos e monta o cérebro com você. Uns 20 minutos.
 
-Detalhes no [SETUP.md](SETUP.md). As etapas 1 a 4 dele sao a versao manual, pra quem so
+Detalhes no [SETUP.md](SETUP.md). As etapas 1 a 4 dele são a versão manual, pra quem só
 tem ChatGPT/Claude web.
 
 ---
 
-## Como esta organizado
+## Como está organizado
 
 | Camada | Ciclo de vida | O que vive aqui |
 |--------|---------------|-----------------|
-| `raw/` | imutavel | fontes brutas: PDFs, transcripts, screenshots |
-| `wiki/` | meses/anos | conhecimento que acumula: conceitos, entidades, sinteses |
-| `memory/` | dias/semanas | operacional: pendencias, deadlines, projetos, sessoes |
-| `skills/` | estavel | automacoes que a AI executa |
+| `raw/` | imutável | fontes brutas: PDFs, transcripts, screenshots |
+| `wiki/` | meses/anos | conhecimento que acumula: conceitos, entidades, sínteses |
+| `memory/` | dias/semanas | operacional: pendências, deadlines, projetos, sessões |
+| `skills/` | estável | automações que a AI executa |
 
-Regra mental: **se a informacao tem prazo de validade, vai em `memory/`. Se vai te
+Regra mental: **se a informação tem prazo de validade, vai em `memory/`. Se vai te
 servir daqui a 2 anos, vai em `wiki/`.**
 
-O [CLAUDE.md](CLAUDE.md) e o schema que a AI le primeiro — ele explica as convencoes
-de cada pasta e como a AI deve se comportar no repo. Cada pasta tem tambem um
-hub `<pasta>_index.md` (ex.: `projects_index.md`) detalhando a convencao dela, com a
+O [CLAUDE.md](CLAUDE.md) é o schema que a AI lê primeiro: ele explica as convenções
+de cada pasta e como a AI deve se comportar no repo. Cada pasta tem também um
+hub `<pasta>_index.md` (ex.: `projects_index.md`) detalhando a convenção dela, com a
 lista de arquivos da pasta gerada pelo `scripts/gera-hubs.py`.
 
 ---
@@ -50,35 +50,39 @@ lista de arquivos da pasta gerada pelo `scripts/gera-hubs.py`.
 
 | Skill | Quando | O que faz |
 |-------|--------|-----------|
-| `/setup` | uma vez | onboarding guiado, preenche o cerebro conversando |
-| `/cerebro` | inicio de sessao | briefing de pendencias, deadlines, projetos |
+| `/setup` | uma vez | onboarding guiado, preenche o cérebro conversando |
+| `/cerebro` | início de sessão | briefing de pendências, deadlines, projetos |
 | `/ingest` | ao ler algo bom | vira source page + atualiza conceitos, index e log |
-| `/flush` | fim de sessao | persiste em memory/wiki, cria a nota do dia, commita |
+| `/flush` | fim de sessão | persiste em memory/wiki, cria a nota do dia, commita |
 | `/skillify` | sob demanda | cria uma skill nova com DRY/MECE check |
-| `/audit` | mensal | auditoria de saude do cerebro |
+| `/audit` | mensal | auditoria de saúde do cérebro |
 
-Detalhes de cada uma em [skills/skills_index.md](skills/skills_index.md). Se o atalho `/nome` nao
-funcionar, chame pelo nome em linguagem natural ("liga o cerebro", "ingere isso",
-"fecha a sessao").
+Detalhes de cada uma em [skills/skills_index.md](skills/skills_index.md). Se o atalho `/nome` não
+funcionar, chame pelo nome em linguagem natural ("liga o cérebro", "ingere isso",
+"fecha a sessão").
 
-Sem Claude Code, as skills ainda servem: cada `SKILL.md` e um roteiro que voce pode
+Sem Claude Code, as skills ainda servem: cada `SKILL.md` é um roteiro que você pode
 colar no prompt de qualquer AI.
 
 ---
 
-## Ja tem um segundo cerebro no formato antigo?
+## Já usava a versão antiga deste starter?
 
-Mande o [MIGRACAO-v1-para-v2.md](MIGRACAO-v1-para-v2.md) pro Claude Code aberto na pasta
-do seu cerebro e diga "faz essa migracao". Ele conduz a reforma fase por fase, sem
-apagar nada do que voce escreveu.
+Se você está começando agora, pule esta parte, porque o que está aqui já é o formato novo.
+
+Ela vale só pra quem criou o cérebro a partir deste starter antes de 11/10/2026. Dá pra
+reconhecer pelos arquivos chamados `_index.md` dentro das pastas. Nesse caso, mande o
+[MIGRACAO-v1-para-v2.md](MIGRACAO-v1-para-v2.md) pro Claude Code aberto na pasta do seu
+cérebro e diga "faz essa migração". Ele conduz a reforma fase por fase, sem apagar nada
+do que você escreveu.
 
 ---
 
 ## Precisa saber programar?
 
-Nao. O cerebro e so markdown, e a parte tecnica (Git, Python, GitHub) o Claude Code
-instala e roda por voce. Voce so responde perguntas e autoriza logins no navegador.
+Não. O cérebro é só markdown, e a parte técnica (Git, Python, GitHub) o Claude Code
+instala e roda por você. Você só responde perguntas e autoriza logins no navegador.
 
 ---
 
-*Template do sistema segundo-cerebro, criado por Guilherme. Faca dele o que quiser.*
+*Nasceu do starter de um amigo e foi expandido a partir do meu próprio cérebro. Faça dele o que quiser.*

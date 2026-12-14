@@ -453,5 +453,5 @@ saber onde as coisas estao.
 
 ---
 
-*Criado por Guilherme como template do sistema segundo-cerebro.*
-*Faca dele o que quiser. Nao precisa dar credito.*
+*Nasceu do starter de um amigo e foi expandido a partir do meu próprio cérebro.*
+*Faça dele o que quiser. Não precisa dar crédito.*
